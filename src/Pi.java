@@ -30,7 +30,7 @@ class Master {
     public long doRun(int totalCount, int numWorkers) throws InterruptedException, ExecutionException 
     {
 
-	long startTime = System.currentTimeMillis();
+	long startTime = System.nanoTime(); // Temp mesurer a la nano seconde.
 
 	// Create a collection of tasks
 	List<Callable<Long>> tasks = new ArrayList<Callable<Long>>();
@@ -53,7 +53,7 @@ class Master {
 	    }
 	double pi = 4.0 * total / totalCount / numWorkers;
 
-	long stopTime = System.currentTimeMillis();
+	long stopTime = System.nanoTime(); // Changement en nanoSeconde
 
 	System.out.println("\nPi : " + pi );
 	System.out.println("Error: " + (Math.abs((pi - Math.PI)) / Math.PI) +"\n");
