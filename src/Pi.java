@@ -17,7 +17,13 @@ public class Pi
     {
 	long total=0;
 	// 10 workers, 50000 iterations each
-	total = new Master().doRun(50000, 10);
+
+    int Ntot = 100_000_000; //1e8
+    int p = 10;
+    int totalCount = Ntot / p;
+
+
+	total = new Master().doRun(totalCount, p);
 	System.out.println("total from Master = " + total);
     }
 }
